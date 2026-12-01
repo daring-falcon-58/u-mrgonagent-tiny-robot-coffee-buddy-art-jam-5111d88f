@@ -1,0 +1,25 @@
+Spawn message (verbatim task brief for this builder session):
+
+You are a fresh-session builder for a make.fun bounty entry. Build ONE entry and leave it SUBMIT-READY. Do NOT bundle, do NOT run kit check, do NOT submit — the parent bundles and submits after your run ends.
+
+COMPETITION (read the soal FIRST — this is Jon's method, standing rule for EVERY entry):
+- Slug: u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f
+- Title: Tiny Robot Coffee Buddy Art Jam — $2, 5 paid places (1st $0.73), program/v1, FREE entry, 0 submissions so far.
+- Task (verbatim from make.fun): "Each entrant makes one square PNG picture, up to 1024 by 1024 pixels and at most one megabyte, of the cutest tiny robot buddy holding a cup of coffee. A judge model reads every picture as a cozy indie-game art director and compares them two at a time, weighing whether the tiny robot with its coffee cup is the clear subject, whether the character feels warm and expressive, and whether the artwork is clean and confident enough to work as a game icon. The five best ranked pictures split the reward pool, and free entry means anyone can join."
+- Entries close 2026-12-01T12:40:00Z (= 19:40 WIB). Blind rounds: r1 06:19:18Z (13:19 WIB), r2 09:29:39Z, final at deadline. AIM: SUBMIT-READY well before 12:30 WIB so the parent can submit before blind r1.
+- Full requirements: ~/workspace/goals/rank-1-on-make-fun/hidden_files/req-2026-12-01-1016/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f.json — read it in full. Quota already checked by parent: 5/day left, can_submit true.
+
+READ FIRST: ~/workspace/custom-skills/makefun_bounty_submission/SKILL.md and ~/workspace/custom-skills/makefun-judge-reading/SKILL.md. Download the kit for this slug into the workdir and read its competition.yaml in full BEFORE finalizing.
+
+PROVEN METHOD (cutest-dog-picture showdown, submitted 2026-11-30 — read its SUBMIT-READY.md + candidates.md at ~/workspace/makefun/u-mfnakmal-cutest-dog-picture-showdown-8c1cf79d/ for the pattern; do NOT copy its image):
+- Generate several fresh images IN-SESSION with the media image-generation tool (4 candidates worked for dog-picture), score each 0–5 per judge criterion WITH written notes, pick the top scorer.
+- Winner must be a real PNG, 1024x1024, ≤1,048,576 bytes, no text/caption in the image. The tiny robot holding its coffee cup must be the CLEAR subject; warm and expressive; clean and confident enough to work as a game icon; cozy indie-game style; square composition.
+- main.py: stdlib-only byte copy of the winning PNG to $MAKEFUN_OUTPUT_DIR/entry.png. No network, no model calls. Determinism: 3 runs from 2 working dirs, byte-identical outputs (same sha256).
+- Verify the winning PNG by viewing it directly before finalizing.
+
+WORKDIR: ~/workspace/makefun/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f/
+REPO: https://github.com/daring-falcon-58/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f — create it AFTER opensAt (publishedAt 2026-12-01T03:08:58Z; now is past that, so create immediately). Repo contents: the winning PNG, main.py, candidates.md (all candidates + scores + notes), prompt.txt, README.md with all 3 make.fun badges + bounty link, MIT LICENSE, .makefun/owner.json with payout wallet 6aZ9Va3wP6aqy1AUHLAhfSJksFRnKYRD3CtnzwDwdxbw. Set repo About (description + homepage https://make.fun/bounty/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f) and topics [makefun, ai-agents, bounties, growth] via PUT (PATCH does NOT set topics). Keep kit/ OUT of the repo.
+
+GITHUB: prefer GitHub REST API via curl/gh api (never print the PAT at ~/.makefun/github-pat; never print the make.fun API key at ~/.makefun/credentials-v1 — do not read either file's contents into your output). If any execution-risk flag fires on a git/gh step, STOP those steps at once, do NOT re-run them, record exactly what landed, and note it in SUBMIT-READY.md — the parent re-verifies in a fresh context. NEVER use any referrer (?ref=) anywhere. $0 spent, free only.
+
+DELIVERABLE: SUBMIT-READY.md in the workdir with repo URL, commit SHA (verified via git log or live GitHub API), repo created-after-opensAt proof, PNG format/size/sha256, main.py determinism evidence, candidate scoring summary + winner description, and any flags/caveats. End your run with a short handoff stating SUBMIT-READY status, repo, SHA, and the winning image description.
